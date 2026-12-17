@@ -4,12 +4,16 @@ def validate_task_title(title):
     # The title must not be empty or only spaces
     if not title or not title.strip():
         raise ValueError("Task title cannot be empty.")
+    if len(title) > 100:
+        raise ValueError("Task title cannot be longer than 100 characters.")
     return True
     
 def validate_task_description(description):
     # The description must not be empty or only spaces
     if not description or not description.strip():
         raise ValueError("Task description cannot be empty.")
+    if len(description) > 500:
+        raise ValueError("Task description cannot be longer than 500 characters.")
     return True
     
 def validate_due_date(due_date):
